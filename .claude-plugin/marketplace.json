@@ -9,7 +9,7 @@
       "name": "ireview",
       "source": ".",
       "description": "AI-to-AI code review. Any OpenAI-compatible model, zero dependencies, one JSON config.",
-      "version": "0.2.1"
+      "version": "0.2.3"
     }
   ],
   "description": "iReview — AI-to-AI code review with iLang v5.0 vector judgment."
