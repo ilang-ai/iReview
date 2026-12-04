@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use iReview, please cite it as below."
-title: "iReview: AI-to-AI code review with I-Lang v5.0 vector judgment"
+title: "iReview: AI-to-AI code review with iLang v5.0 vector judgment"
 abstract: >-
   iReview replaces English prose between models with a protocol. The calling
   agent sends an I-Lang operation chain describing what to review, and the
@@ -18,12 +18,12 @@ authors:
 repository-code: "https://github.com/ilang-ai/iReview"
 url: "https://github.com/ilang-ai/iReview"
 license: MIT
-version: "0.2.1"
-date-released: "2026-09-21"
+version: "0.2.2"
+date-released: "2026-12-04"
 keywords:
   - code review
   - AI-to-AI
-  - I-Lang
+  - iLang
   - judgment vector
   - LLM
   - structured output

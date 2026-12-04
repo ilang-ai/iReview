@@ -1,12 +1,12 @@
 # iReview
 
-> **AI-to-AI code review, powered by I-Lang protocol.**
+> **AI-to-AI code review, powered by iLang protocol.**
 > Any OpenAI-compatible model reviews your code. Structured instructions in, structured findings out.
 >
-> I-Lang is the first protocol to formally map Greek mathematical symbols (Σ, Δ, φ, λ, Ω, ∇, μ, Π, ψ, ξ, ζ, θ, ∂) as primitive verbs for AI-to-AI communication, and the first to define a computable vector space for AI judgment (11 dimensions, 4 axioms).
+> iLang is the first protocol to formally map Greek mathematical symbols (Σ, Δ, φ, λ, Ω, ∇, μ, Π, ψ, ξ, ζ, θ, ∂) as primitive verbs for AI-to-AI communication, and the first to define a computable vector space for AI judgment (11 dimensions, 4 axioms).
 
 [![License](https://img.shields.io/badge/license-MIT-d4a858?style=flat-square)](LICENSE)
-[![Protocol](https://img.shields.io/badge/protocol-I--Lang_v5.0-d4a858?style=flat-square)](https://ilang.ai)
+[![Protocol](https://img.shields.io/badge/protocol-iLang_v5.0-d4a858?style=flat-square)](https://ilang.ai)
 [![Spec](https://img.shields.io/badge/spec-ilang.ai%2Fspec-d4a858?style=flat-square)](https://ilang.ai/spec/)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22865158.svg)](https://doi.org/10.5281/zenodo.22865158)
 
@@ -16,7 +16,7 @@
 
 Every AI-to-AI code review tool today sends English prose between models. "You are a senior code reviewer. Please review this diff..." — and the response is unstructured text that has to be guessed and parsed.
 
-iReview uses **I-Lang v5.0** as the communication protocol between models. Claude Code sends structured instructions:
+iReview uses **iLang v5.0** as the communication protocol between models. Claude Code sends structured instructions:
 
 ```ilang
 [EVAL:@DIFF|whr=security,bugs]=>[SCAN]=>[CLSF|typ=severity]=>[OUT]
@@ -41,7 +41,7 @@ Two AIs speaking a protocol. Not prose. Not guesswork. Parseable, repeatable.
 | Dependencies | Git + Bash + Python3 | Node.js 18.18+ + Codex CLI |
 | Review modes | Standard + Adversarial | Standard + Adversarial + Background |
 | Multi-model | Yes (chain security→perf→arch) | No |
-| Protocol | I-Lang structured declarations | English prose |
+| Protocol | iLang structured declarations | English prose |
 | Cross-tool | CC + Cursor + Codex + Copilot + Gemini | Claude Code only |
 | Stop gate | Diff-hash aware (no infinite loop) | Full state machine |
 
@@ -126,19 +126,19 @@ echo '{"model":"deepseek-chat","api_key":"sk-xxx","base_url":"https://api.deepse
 ## Architecture
 
 ```
-You ──→ Claude Code ──I-Lang──→ Review Model ──I-Lang──→ Claude Code ──→ You
+You ──→ Claude Code ──iLang──→ Review Model ──iLang──→ Claude Code ──→ You
          (implementer)           (reviewer)              (presents findings)
 ```
 
 ```
 hooks/stop-gate.sh     ← Fast gating. Checks diff hash, blocks or allows.
-scripts/call-api.py    ← I-Lang protocol layer. Sends I-Lang instructions,
-                         parses I-Lang responses. Falls back to JSON/text.
+scripts/call-api.py    ← iLang protocol layer. Sends iLang instructions,
+                         parses iLang responses. Falls back to JSON/text.
 commands/*.md           ← Slash commands. Orchestrate the review flow.
-skills/ireview/SKILL.md ← Protocol definition. I-Lang request/response formats.
+skills/ireview/SKILL.md ← Protocol definition. iLang request/response formats.
 ```
 
-The key insight: API calls go through `call-api.py` which sends I-Lang instructions as system prompts and parses `::REVIEW{}`/`::FINDING{}` responses. Models that understand I-Lang return structured declarations. Models that don't return JSON or text, and the script handles the fallback. Either way, the protocol is the interface.
+The key insight: API calls go through `call-api.py` which sends iLang instructions as system prompts and parses `::REVIEW{}`/`::FINDING{}` responses. Models that understand iLang return structured declarations. Models that don't return JSON or text, and the script handles the fallback. Either way, the protocol is the interface.
 
 ## Works Across Tools
 
@@ -166,4 +166,4 @@ MIT
 
 ---
 
-<sub>Built by <a href="https://ilang.ai">I-Lang Protocol</a> · The native language of artificial intelligence</sub>
+<sub>Built by <a href="https://ilang.ai">iLang Protocol</a> · The native language of artificial intelligence</sub>

@@ -1,7 +1,7 @@
 {
   "name": "ireview-marketplace",
   "owner": {
-    "name": "I-Lang Protocol",
+    "name": "iLang Protocol",
     "email": "contact@ilang.ai"
   },
   "plugins": [
@@ -12,5 +12,5 @@
       "version": "0.2.1"
     }
   ],
-  "description": "iReview — AI-to-AI code review with I-Lang v5.0 vector judgment."
+  "description": "iReview — AI-to-AI code review with iLang v5.0 vector judgment."
 }
