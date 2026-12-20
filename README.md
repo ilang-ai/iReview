@@ -9,6 +9,7 @@
 [![Protocol](https://img.shields.io/badge/protocol-iLang_v5.0-d4a858?style=flat-square)](https://ilang.ai)
 [![Spec](https://img.shields.io/badge/spec-ilang.ai%2Fspec-d4a858?style=flat-square)](https://ilang.ai/spec/)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22865158.svg)](https://doi.org/10.5281/zenodo.22865158)
+[![iLang in use](https://ilang.ai/api/pulse-badge)](https://ilang.ai/pulse/)
 
 ---
 
